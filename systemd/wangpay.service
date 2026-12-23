@@ -1,0 +1,12 @@
+[Unit]
+Description=WangPay QRIS DIY
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/wangpay
+ExecStart=/usr/bin/node /opt/wangpay/server.mjs
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

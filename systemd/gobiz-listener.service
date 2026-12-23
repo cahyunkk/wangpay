@@ -1,0 +1,12 @@
+[Unit]
+Description=Listener mutasi GoBiz untuk WangPay
+After=network.target wangpay.service
+
+[Service]
+WorkingDirectory=/opt/gobiz-listener
+ExecStart=/usr/bin/node /opt/gobiz-listener/listener.mjs
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

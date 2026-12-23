@@ -1,0 +1,5 @@
+Ini paket WangPay yang kupakai, payment gateway bikinan sendiri di atas QRIS GoBiz/GoPay Merchant, bukan Midtrans/Xendit/Tripay. Isinya source lengkap server WangPay + listener mutasi GoBiz + contoh konfigurasi + contoh systemd/nginx, dan README Bahasa Indonesia buat cara pasangnya langkah demi langkah.
+
+Cara kerjanya: tiap order dibikinkan QRIS dinamis dengan kode unik di nominalnya, pembayaran masuk dicocokkan otomatis dari mutasi GoBiz, saldo pembeli terkredit sendiri. Uang masuk langsung ke GoPay Merchant-mu, nggak kena fee PG per transaksi.
+
+Syaratnya: akun GoPay Merchant/GoBiz punyamu sendiri, VPS Node.js + Python, domain HTTPS. Kredensialku sudah dikosongkan semua, jadi kamu isi secrets.json, payload QRIS, dan login GoBiz pakai akunmu sendiri sesuai README. Catatan jujur: ini bukan PG resmi berlisensi, pembeli wajib bayar nominal persis, dan token GoBiz kadang butuh login manual ulang. Uji nominal kecil dulu sebelum dipakai jualan.
